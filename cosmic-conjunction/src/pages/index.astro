@@ -1,0 +1,18 @@
+---
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Cosmic Conjunction - 首页"
+	description="一个基于 Astro 构建的现代化 Web 应用，支持 Vue 和 React 组件。"
+	keywords="Astro, Vue, React, Web 开发, 前端框架"
+	author="Your Name"
+	og={{
+		type: 'website',
+		image: '/og-image.jpg',
+		url: 'https://yoursite.com'
+	}}
+>
+	<Welcome />
+</Layout>

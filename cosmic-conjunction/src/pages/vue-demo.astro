@@ -1,0 +1,12 @@
+---
+import VueDemoComponent from '../components/VueDemo.vue';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Vue 组件示例 - Cosmic Conjunction"
+  description="体验 Astro 中集成 Vue 3 组件的强大功能，包括响应式数据和交互式 UI。"
+  keywords="Vue 3, Astro, 组件开发, 响应式框架"
+>
+  <VueDemoComponent client:load />
+</Layout>

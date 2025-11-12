@@ -1,0 +1,12 @@
+---
+import ReactDemoComponent from '../components/ReactDemo.tsx';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="React 组件示例 - Cosmic Conjunction"
+  description="在 Astro 中使用 React 18 组件，展示 Hooks 和现代 React 开发模式。"
+  keywords="React 18, Astro, Hooks, 组件开发"
+>
+  <ReactDemoComponent client:load title="React 交互组件" />
+</Layout>

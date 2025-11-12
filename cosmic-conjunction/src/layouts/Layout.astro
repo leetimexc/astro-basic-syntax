@@ -1,0 +1,67 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string;
+	author?: string;
+	og?: {
+		type?: string;
+		image?: string;
+		url?: string;
+	};
+}
+
+const {
+	title = 'Astro Basics',
+	description = 'A basic Astro project with Vue and React support',
+	keywords = 'astro, vue, react, web development',
+	author = 'Your Name',
+	og = {}
+} = Astro.props;
+
+const ogType = og.type || 'website';
+const ogImage = og.image || '/favicon.svg';
+const ogUrl = og.url || Astro.url.href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords} />
+		<meta name="author" content={author} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={ogUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={ogUrl} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={ogImage} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

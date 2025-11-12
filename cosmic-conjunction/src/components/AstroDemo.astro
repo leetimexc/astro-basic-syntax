@@ -1,0 +1,185 @@
+---
+import { count, incrementCount } from '../stores/counterStore';
+
+interface Props {
+  title?: string;
+}
+
+const { title = "原生 HTML/JS 组件示例" } = Astro.props;
+---
+
+<div class="html-demo-container">
+  <h1>{title}</h1>
+
+  <!-- 计数器示例（全局状态） -->
+  <div class="card">
+    <h2>计数器（全局状态）</h2>
+    <p class="count-display">当前计数: <span id="count">{count.get()}</span></p>
+    <div class="button-group">
+      <button id="increment" class="btn btn-primary">增加</button>
+      <button id="decrement" class="btn btn-danger">减少</button>
+      <button id="reset" class="btn btn-secondary">重置</button>
+    </div>
+    <p class="hint">💡 这个计数器与 Vue 和 React 组件共享状态</p>
+  </div>
+
+  <!-- 输入框示例 -->
+  <div class="card">
+    <h2>输入框</h2>
+    <input
+      type="text"
+      id="textInput"
+      placeholder="输入一些文字..."
+      class="input"
+    />
+    <p id="result" class="result" style="display: none;">
+      你输入了: <strong id="resultText"></strong>
+    </p>
+  </div>
+</div>
+
+<style>
+  .html-demo-container {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: system-ui, sans-serif;
+  }
+
+  h1 {
+    color: #3b82f6;
+    margin-bottom: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+    background: #f3f4f6;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .card h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #1f2937;
+  }
+
+  .count-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1f2937;
+    margin: 1rem 0;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+
+  .btn-primary {
+    background: #3b82f6;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+  }
+
+  .btn-secondary {
+    background: #6b7280;
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+
+  .result {
+    padding: 1rem;
+    background: #dbeafe;
+    border-radius: 6px;
+    color: #1e40af;
+    margin: 0;
+  }
+
+  .result strong {
+    color: #1e3a8a;
+  }
+
+  .hint {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  import { count, incrementCount } from '../stores/counterStore';
+  
+  // 获取 DOM 元素
+  const countDisplay = document.getElementById('count');
+  const incrementBtn = document.getElementById('increment');
+  const decrementBtn = document.getElementById('decrement');
+  const resetBtn = document.getElementById('reset');
+
+  // 订阅全局状态变化
+  count.subscribe(value => {
+    if (countDisplay) {
+      countDisplay.textContent = value.toString();
+    }
+  });
+
+  // 事件监听
+  incrementBtn?.addEventListener('click', () => {
+    incrementCount();
+  });
+
+  decrementBtn?.addEventListener('click', () => {
+    count.set(count.get() - 1);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    count.set(0);
+  });
+
+  // 输入框逻辑
+  const textInput = document.getElementById('textInput') as HTMLInputElement;
+  const result = document.getElementById('result');
+  const resultText = document.getElementById('resultText');
+
+  textInput?.addEventListener('input', (e) => {
+    const value = (e.target as HTMLInputElement).value;
+    
+    if (value) {
+      if (result) result.style.display = 'block';
+      if (resultText) resultText.textContent = value;
+    } else {
+      if (result) result.style.display = 'none';
+    }
+  });
+</script>
